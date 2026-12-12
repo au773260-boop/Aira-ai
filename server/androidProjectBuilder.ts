@@ -1,4 +1,6 @@
 import JSZip from "jszip";
+import fs from "fs";
+import path from "path";
 
 export async function buildAiraAndroidZip(): Promise<Buffer> {
   const zip = new JSZip();
@@ -3385,6 +3387,24 @@ class SettingsActivity : AppCompatActivity() {
 }
 `
   );
+
+  const files: Array<{ path: string; file: any }> = [];
+  root.forEach((relativePath, file) => {
+    if (!file.dir) {
+      files.push({ path: relativePath, file });
+    }
+  });
+
+  for (const item of files) {
+    try {
+      const content = await item.file.async("string");
+      const absPath = path.join(process.cwd(), item.path);
+      fs.mkdirSync(path.dirname(absPath), { recursive: true });
+      fs.writeFileSync(absPath, content, "utf8");
+    } catch (_e) {
+      // Ignore disk write errors
+    }
+  }
 
   return zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
 }

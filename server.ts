@@ -939,6 +939,7 @@ const findNearestMosquesAndNamazDecl: FunctionDeclaration = {
 };
 
 async function startServer() {
+  void buildAiraAndroidZip().catch(() => {});
   const app = express();
   app.use(express.json({ limit: "30mb" }));
 
