@@ -374,6 +374,24 @@ export default function App() {
     };
   }, [stopAudioPlayback]);
 
+  const handleDownloadAndroidProject = useCallback(async () => {
+    try {
+      const res = await fetch("/api/android-export");
+      if (!res.ok) throw new Error("Export failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AIRA-Android-Project.zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert("Could not download Android project ZIP. Please try again.");
+    }
+  }, []);
+
   const handleToggleSpeak = useCallback(
     async (message: ChatMessage) => {
       if (speakingMessageId === message.id || loadingAudioId === message.id) {
@@ -1332,14 +1350,14 @@ export default function App() {
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a
-                      href="/api/android-export"
-                      download="AIRA-Android-Project.zip"
+                    <button
+                      type="button"
+                      onClick={() => void handleDownloadAndroidProject()}
                       className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#FF1744] hover:text-[#FF1744] dark:border-slate-800 dark:bg-[#10131C] dark:text-slate-200 dark:hover:border-[#FF1744]/70"
                     >
                       <Download className="h-3.5 w-3.5 text-[#FF1744]" />
                       <span>Download Android Studio Project (.zip)</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -1386,6 +1404,7 @@ export default function App() {
         onSaveProfile={setProfile}
         onTestIncomingCall={handleTestIncomingCall}
         onTestNamazWakeup={() => void triggerNamazWakeup(undefined, undefined, true)}
+        onDownloadAndroid={() => void handleDownloadAndroidProject()}
       />
     </div>
   );

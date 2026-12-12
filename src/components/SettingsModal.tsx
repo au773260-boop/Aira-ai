@@ -20,6 +20,7 @@ interface SettingsModalProps {
   onSaveProfile: (profile: AiraProfile) => void;
   onTestIncomingCall: () => void;
   onTestNamazWakeup: () => void;
+  onDownloadAndroid: () => void;
 }
 
 export function SettingsModal({
@@ -31,6 +32,7 @@ export function SettingsModal({
   onSaveProfile,
   onTestIncomingCall,
   onTestNamazWakeup,
+  onDownloadAndroid,
 }: SettingsModalProps) {
   const [userName, setUserName] = useState(profile.userName);
   const [primeName, setPrimeName] = useState(profile.primeName);
@@ -246,14 +248,14 @@ export function SettingsModal({
               <span className="font-mono text-slate-800 dark:text-slate-200">.github/workflows/build-apk.yml</span>.
             </p>
 
-            <a
-              href="/api/android-export"
-              download="AIRA-Android-Project.zip"
+            <button
+              type="button"
+              onClick={onDownloadAndroid}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70"
             >
               <Download className="h-4 w-4" />
               <span>Download AIRA Android Studio Project (.zip)</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
